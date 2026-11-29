@@ -1,53 +1,34 @@
-# Visual Communication and Data Story Telling Playground
+# Kenya's Takedown Requests to Google, in Context
 
-This is a template repository. You can make your own repos based on this template. 
+A data story for **Visual Communication and Data Storytelling** (Constructor University). It asks how hard Kenya's government presses Google to remove content, and how that compares with the rest of Africa.
 
-## Get your playground ready
+## What the story shows
 
-1. Create your own playground repository from this template (Green Button top right). Give it a name like `VisComPlayground`. 
-2. Clone your repository to your computer. (Open Folder from Git)
-3. In TERMINAL: Type `quarto render` to produce the website. 
-4. Open the website in your browser by clicking on `_site/index.html`
-5. Explore the different HTML-page types in the HTML but also in their source type:
-    - A **report** in a typical article style with references, numbered figures, and crossreferences. 
-    - More **referencing** in the "Bibliograpy Example"
-    - A **slide deck** in the "Presentation"
-    - An example of **"Data Scrollytelling"** 
-6. The scripts `CountryBubbles.R` and `WarmingStripes.R` are files with code for producing Visuals. Make your own visuals, and develop a sense for what is needed for a great visual in a data story. 
+- Kenya filed **93 takedown requests** to Google between 2019 and 2025, second only to Egypt in Africa.
+- Google removed only **17%** of the items Kenya asked for. Among the 13 African countries with at least 20 items requested, only Tanzania is lower.
+- Requests are set against protest activity (ACLED) and internet shutdown records (Access Now STOP).
+- The Information and Communications Authority files the most requests (39 of 93). Court orders name the most items but get under 10% removed.
 
-## Make your DataStory repo from here
+## Notebook
 
-The default delivery in **Visual Communication and Data Storytelling** is a repository with the 
+All visuals are interactive Plotly charts in `requests.ipynb`. Run the cells from the top, in order.
 
-- The **slide deck** of your data story in *narrative* form (Default reproducible format: Quarto Revealjs HTML)
-- The accompanying **report** of your data story in *news article* form (Default reproducible format: Quarto HTML)
+Python packages: `pandas`, `numpy`, `plotly`, `pycountry`, `openpyxl`, `nbformat`, `ipykernel`.
 
-Alternatively, a narrative scrollytelling part can replace the slide deck (Format: Quarto closeread-html)   
-Additionally a dashboard with interactive graphics for self exploration of readers
+## Data
 
+Raw data is not committed (`data/raw/` is git-ignored). Download these files and put them in `data/raw/`:
 
-### Step-by-step guide: How to make a minimal version from your DataStory
+| File | Source |
+|---|---|
+| `google-government-removal-requests.csv` | Google Transparency Report, "Government requests to remove content" (CSV download) |
+| `Africa_aggregated_data_up_to_week_of-*.xlsx` | ACLED, Africa aggregated data (weekly, Admin 1) |
+| a file with `STOP` in its name (`.xlsx`) | Access Now #KeepItOn STOP dataset: https://www.accessnow.org/shutdown-tracker/ |
 
+The notebook finds the ACLED and STOP files by pattern, so the exact file names can differ.
 
-1. On GitHub: Create another repository from this template (Green Button top right). Name it `DataStory_KEYWORD`. Replace KEYWORD with one keyword describing your data story. 
-2. On GitHub: Add all team members as collaborators. Settings -> Collaborators -> Add people -> *Type in GitHub-name to add*
-    - If you chose to keep your repository private, you need to add the instructor as a collaborator for assessment! 
-4. On your computers: Clone the repository to your computer. (Open Folder from Git)
-5. On your computer: Remove 
-    - `bibliography-example.qmd`
-    - `CountryBubbles.R`
-    - `WarmingStripes.R`
-    - `scrollytelling.qmd`
-    - all files in `data/`
-6. Update in `_quarto.yml`: In `website:navbar:left:` remove the lines `bibliography-example.qmd` and `scrollytelling.qmd`. Enter the title of your Data Story 
-7. On bibliography: When you export your own bibliography file from Zotero save it in the same place as `Visual Communication and Data Storytelling.json`. Then go to `index.html` and replace the filename in the YAML `bibliography:`. Then you can delete the old `.json` file. 
-8. On `_extensions`: If you do not do a scrollytelling part you can delete this folder. 
-9. `quarto render` in TERMINAL to test if it works. 
-10. Remove this very text from `README.md` (this very file) and write some short basic info about what your repo is. 
-11. Source Control Pane: Commit all changes (including the deleted files), and push to GitHub
+## Caveats
 
-Now you have a simplified file structure for your Data Story. Start editing:
-
-- `index.qmd` with the basic structure of about your report, like title and authors. Remove all the text and put a draft for your structure. 
-- `presentation.qmd` with title and a first structure of `## HEADLINES` to specifiy some slides you want to have
-- Put your data in the data folder.
+- ACLED's rise in recorded protests may partly reflect wider coverage. The protest comparison shows correlation, not cause.
+- STOP counts platform blocks, such as Telegram, as shutdowns. Five of Kenya's six government-ordered records are Telegram blocks.
+- Small samples are flagged in the charts. Countries with fewer than 20 requested items are left out of the share-removed map.
