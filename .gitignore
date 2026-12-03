@@ -4,3 +4,6 @@
 /.vscode/
 air.toml
 data/raw/
+
+render_copy.ipynb
+index_files/

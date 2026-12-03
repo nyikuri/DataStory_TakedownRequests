@@ -1,8 +1,7 @@
 ---
-title: "Report"
-author: "Names"
-format: html
-bibliography: Visual Communication and Data Storytelling.json
+title: "Kenya's Takedown Requests to Google, in Context"
+subtitle: "How hard does Kenya press Google to remove content, and how does Google respond?"
+author: "Nyikuri"
 ---
 
 > The file `index.qmd` (where this page is built from) and `presentation.qmd` are template for your **data story**. The **Presentation** (`presentation.qmd`) is an HTML slide-deck in the format Revealjs which you can build with [Quarto > Presentations > Revealjs](https://quarto.org/docs/presentations/revealjs/). The **Report** (`index.qmd`) accompanies and in some sense repeats the Data Story in pyramid format (see @Dykes2019EffectiveDataStorytelling). That is like a newspaper article coming quickly to the main point and then underpins it with additional information and context. *When you use `index.qmd` as template, remove this text.*
